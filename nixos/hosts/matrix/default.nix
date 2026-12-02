@@ -35,6 +35,9 @@
     };
 
   networking.hostName = "matrix";
+  # /dev/sda is the PostgreSQL data volume; this stable ID is the system disk.
+  boot.loader.grub.device = lib.mkForce "/dev/disk/by-id/scsi-0QEMU_QEMU_HARDDISK_31248338";
+
   systemd.network.networks = {
     "10-wan" = {
       matchConfig.MACAddress = "96:00:02:23:cd:a5";
