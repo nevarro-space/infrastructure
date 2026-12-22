@@ -15,13 +15,10 @@ in
   ];
 
   deployment.keys = {
-    grafana_secret_key = {
-      keyCommand = [
-        "cat"
-        "secrets/grafana_secret_key"
-      ];
-      user = "grafana";
-    };
+    grafana_secret_key.keyCommand = [
+      "cat"
+      "secrets/grafana_secret_key"
+    ];
   };
 
   networking.hostName = "monitoring";

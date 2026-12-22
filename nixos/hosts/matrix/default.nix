@@ -9,29 +9,27 @@
 
   deployment.keys =
     let
-      keyFor = keyname: for: {
+      keyFor = keyname: {
         keyCommand = [
           "cat"
           "secrets/${keyname}"
         ];
-        user = for;
-        group = for;
       };
     in
     {
       # Backup Secrets
-      restic_password_file = keyFor "restic_password_file" "root";
-      restic_environment_file = keyFor "restic_environment_file" "root";
+      restic_password_file = keyFor "restic_password_file";
+      restic_environment_file = keyFor "restic_environment_file";
 
       # Matrix Bot Secrets
-      maubot_yaml = keyFor "matrix/bots/maubot.yaml" "root";
-      meowlnir_env = keyFor "matrix/meowlnir_env" "meowlnir";
-      mscbot_password = keyFor "matrix/bots/mscbot" "msclinkbot";
+      maubot_yaml = keyFor "matrix/bots/maubot.yaml";
+      meowlnir_env = keyFor "matrix/meowlnir_env";
+      mscbot_password = keyFor "matrix/bots/mscbot";
 
       # Matrix Server Secrets
-      nevarro_space_registration_shared_secret = keyFor "matrix/registration-shared-secret/nevarro.space" "matrix-synapse";
-      module_config = keyFor "matrix/module-config/nevarro.space" "matrix-synapse";
-      nevarro_space_cleanup_synapse_environment_file = keyFor "matrix/cleanup-synapse/nevarro.space" "root";
+      nevarro_space_registration_shared_secret = keyFor "matrix/registration-shared-secret/nevarro.space";
+      module_config = keyFor "matrix/module-config/nevarro.space";
+      nevarro_space_cleanup_synapse_environment_file = keyFor "matrix/cleanup-synapse/nevarro.space";
     };
 
   networking.hostName = "matrix";
@@ -121,7 +119,6 @@
       "meowlnir_env-key.service"
     ];
   };
-  systemd.services.meowlnir.serviceConfig.SupplementaryGroups = [ "keys" ];
 
   # Maubot
   services.maubot-docker.enable = true;

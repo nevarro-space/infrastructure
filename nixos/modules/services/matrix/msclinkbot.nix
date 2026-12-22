@@ -12,7 +12,7 @@ let
   mscLinkBotConfig = {
     username = cfg.username;
     homeserver = cfg.homeserver;
-    password_file = cfg.passwordFile;
+    password_file = "/run/credentials/${config.systemd.services.msclinkbot.name}/password";
 
     auto_join = true;
 
@@ -73,7 +73,7 @@ in
         Restart = "on-failure";
         User = "msclinkbot";
         Group = "msclinkbot";
-        SupplementaryGroups = [ "keys" ];
+        LoadCredential = [ "password:${cfg.passwordFile}" ];
       };
     };
 

@@ -1,15 +1,20 @@
 { config, ... }:
+let
+  credentialsDir = "/run/credentials/${config.systemd.services.grafana.name}";
+in
 {
   services.grafana = {
     enable = true;
     settings = {
       server.domain = "grafana.${config.networking.domain}";
 
-      security.secret_key = "$__file{/run/keys/grafana_secret_key}";
+      security.secret_key = "$__file{${credentialsDir}/secret_key}";
     };
   };
 
-  systemd.services.grafana.serviceConfig.SupplementaryGroups = [ "keys" ];
+  systemd.services.grafana.serviceConfig.LoadCredential = [
+    "secret_key:/run/keys/grafana_secret_key"
+  ];
 
   services.nginx = {
     enable = true;

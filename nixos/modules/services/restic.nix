@@ -92,7 +92,6 @@ let
         PrivateTmp = true;
         ProtectSystem = true;
         ProtectHome = "read-only";
-        SupplementaryGroups = [ "keys" ];
       };
       # Initialize the repository if it doesn't exist already.
       preStart = ''
@@ -110,7 +109,6 @@ let
       PrivateTmp = true;
       ProtectSystem = true;
       ProtectHome = "read-only";
-      SupplementaryGroups = [ "keys" ];
     };
     # Initialize the repository if it doesn't exist already.
     preStart = ''

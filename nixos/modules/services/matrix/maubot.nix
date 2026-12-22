@@ -34,7 +34,6 @@ in
           ExecStart = ''
             ${pkgs.coreutils}/bin/cp /run/keys/maubot_yaml ${dataDir}/config.yaml
           '';
-          SupplementaryGroups = [ "keys" ];
         };
       };
       ${config.virtualisation.oci-containers.containers.maubot.serviceName} = {

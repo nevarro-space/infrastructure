@@ -4,6 +4,9 @@
   pkgs,
   ...
 }:
+let
+  credentialsDir = "/run/credentials/${config.systemd.services.matrix-synapse.name}";
+in
 lib.mkIf config.services.matrix-synapse.enable {
   services.matrix-synapse = {
     plugins = [
@@ -11,8 +14,8 @@ lib.mkIf config.services.matrix-synapse.enable {
       pkgs.matrix-synapse-plugins.synapse-http-antispam
     ];
     extraConfigFiles = [
-      "/run/keys/nevarro_space_registration_shared_secret"
-      "/run/keys/module_config"
+      "${credentialsDir}/registration_shared_secret"
+      "${credentialsDir}/module_config"
     ];
     log = {
       version = 1;
@@ -129,10 +132,10 @@ lib.mkIf config.services.matrix-synapse.enable {
 
   };
 
-  # Allow the service to access the keys
-  systemd.services.matrix-synapse.serviceConfig.SupplementaryGroups = [
-    "keys"
-    "meowlnir"
+  # Pass the secret config files to the service as credentials.
+  systemd.services.matrix-synapse.serviceConfig.LoadCredential = [
+    "registration_shared_secret:/run/keys/nevarro_space_registration_shared_secret"
+    "module_config:/run/keys/module_config"
   ];
 
   # Allow scraping of prom metrics
