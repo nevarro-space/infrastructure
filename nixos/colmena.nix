@@ -11,28 +11,6 @@ in
       config.permittedInsecurePackages = [ "olm-3.2.16" ];
       overlays = [
         (self: super: { inherit (mineshspc.packages.${system}) mineshspc; })
-        (self: super: {
-          # Custom package that tracks with the latest release of Synapse.
-          matrix-synapse-unwrapped = super.matrix-synapse-unwrapped.overridePythonAttrs (old: rec {
-            pname = "matrix-synapse";
-            version = "1.167.1";
-
-            src = super.fetchFromGitHub {
-              owner = "element-hq";
-              repo = "synapse";
-              rev = "v${version}";
-              hash = "sha256-Yg8vnWTrQAfDNTMPL74Gj7zbAEZFK3DT0GyqsZOrm/M=";
-            };
-
-            cargoDeps = super.rustPlatform.fetchCargoVendor {
-              inherit pname version src;
-              hash = "sha256-Za3ZuZ08GNLtFs7gcBIStIuOATmREPX5gl5id1w3px8=";
-            };
-
-            doInstallCheck = false;
-            doCheck = false;
-          });
-        })
       ];
     };
   };
