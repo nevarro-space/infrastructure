@@ -10,7 +10,11 @@ in
 lib.mkIf config.services.matrix-synapse.enable {
   services.matrix-synapse = {
     plugins = [
-      pkgs.matrix-synapse-plugins.matrix-synapse-shared-secret-auth
+      # nixpkgs' pname/version don't match the package metadata
+      # (shared_secret_authenticator 2.0.2), which fails the metadata check.
+      (pkgs.matrix-synapse-plugins.matrix-synapse-shared-secret-auth.overridePythonAttrs {
+        dontCheckPythonMetadata = true;
+      })
       pkgs.matrix-synapse-plugins.synapse-http-antispam
     ];
     extraConfigFiles = [
