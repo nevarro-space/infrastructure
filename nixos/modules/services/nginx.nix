@@ -14,6 +14,11 @@ lib.mkIf nginxCfg.enable {
     eventsConfig = ''
       worker_connections 8192;
     '';
+
+    # Each connection may need two file descriptors (client + upstream).
+    appendConfig = ''
+      worker_rlimit_nofile 16384;
+    '';
   };
 
   networking.firewall.allowedTCPPorts = [
